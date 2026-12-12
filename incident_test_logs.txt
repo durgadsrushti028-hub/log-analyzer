@@ -1,0 +1,40 @@
+2026-12-12 10:10:01 INFO payments-api: POST /api/v2/charge 200 OK duration_ms=142 user_id=U1042 trace_id=tr-001
+2026-12-12 10:10:12 INFO payments-api: POST /api/v2/charge 200 OK duration_ms=151 user_id=U1043 trace_id=tr-002
+
+2026-12-12 10:11:14 INFO deploy: deployed release v2.18.4 commit=9e4b12a78f pool_size=20 max_overflow=10
+
+2026-12-12 10:11:54 WARNING database: slow query on table ledger_entries duration_ms=4820 tx_id=tx-100
+2026-12-12 10:12:10 WARNING database: slow query on table ledger_entries duration_ms=5100 tx_id=tx-101
+
+2026-12-12 10:13:00 WARNING database: db pool saturation active=18/20 overflow=8/10 waiting=4 host=10.0.0.12
+2026-12-12 10:13:01 WARNING database: transaction left idle in transaction state after ledger_audit hook conn_id=conn-81
+2026-12-12 10:13:04 WARNING database: transaction left idle in transaction state after ledger_audit hook conn_id=conn-82
+2026-12-12 10:13:20 WARNING database: db pool saturation active=20/20 overflow=10/10 waiting=12 host=10.0.0.12
+
+2026-12-12 10:14:03 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-201 customer=alex@example.com
+2026-12-12 10:14:04 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-202 customer=sam@example.com
+2026-12-12 10:14:05 ERROR orders-api: failed to load ledger entry database connection unavailable
+2026-12-12 10:14:06 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-204
+2026-12-12 10:14:07 ERROR nginx: upstream payments-api timed out status=504 client_ip=192.0.2.14
+2026-12-12 10:14:08 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-205
+2026-12-12 10:14:09 ERROR orders-api: failed to load ledger entry database connection unavailable
+2026-12-12 10:14:10 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-207
+2026-12-12 10:14:11 ERROR nginx: upstream payments-api timed out status=504 client_ip=198.51.100.22
+2026-12-12 10:14:12 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-208
+2026-12-12 10:14:13 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-209
+2026-12-12 10:14:14 ERROR orders-api: failed to load ledger entry database connection unavailable
+2026-12-12 10:14:15 ERROR payments-api: db timeout after 30s QueuePool limit size 20 overflow 10 reached req_id=req-211
+2026-12-12 10:14:16 ERROR nginx: upstream payments-api timed out status=504 client_ip=203.0.113.9
+
+2026-12-12 10:14:20 CRITICAL database: connection pool exhausted all 30 connections occupied
+2026-12-12 10:14:21 ERROR payments-api: database connection acquisition failed
+2026-12-12 10:14:22 ERROR nginx: upstream payments-api timed out status=504
+2026-12-12 10:14:23 ERROR orders-api: database connection unavailable
+2026-12-12 10:14:24 CRITICAL database: refusing new client sessions
+
+2026-12-12 10:14:30 INFO ops: traffic throttled while database sessions were inspected
+2026-12-12 10:14:42 INFO database: idle transactions cleared active connections reduced to 9
+2026-12-12 10:14:48 INFO database: connection pool recovered
+2026-12-12 10:14:52 INFO payments-api: payment request succeeded status=200
+2026-12-12 10:14:55 INFO orders-api: order lookup succeeded status=200
+2026-12-12 10:15:00 INFO monitoring: database pool utilization stable at 45% health checks passed
